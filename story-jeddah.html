@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>تليد | صوت المكان — إصدار جدة</title>
+    <title>تليدة | صوت المكان — إصدار جدة</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -114,7 +114,7 @@
             fill: #0E1A14;
             width: 18px;
             height: 18px;
-            margin-left: -2px; /* ضبط محاذاة سهم التشغيل */
+            margin-left: -2px;
         }
         .play-btn.playing svg {
             margin-left: 0;
@@ -233,36 +233,33 @@
     <div class="container">
         <!-- وسام الحصرية للعميل -->
         <div class="exclusive-badge">
-            <span>✨</span> تجربة خاصة بمقتني القطعة
+            <span>✨</span> تجربة خاصة بمقتني القطع الحصرية وأثر جدة
         </div>
 
-        <div class="logo">تَلِيد | TALEED</div>
+        <div class="logo">تَلِيدَة | TALEEDAH</div>
         <div class="subtitle">قصص المكان — إصدار جدة</div>
-        
+
         <div class="coordinates">📍 21.5433° N, 39.1728° E</div>
 
         <p class="story-text">
-            "هنا جدة.. حيث يعانق أثير البحر ظل الرواشين العتيقة. من انحناءة نواة التمر ونسمات الحواري القديمة، نُسجت هذه القطعة لتكون لكِ أثراً عريقاً ينبض بالهوية."
+            "هنا جدة.. حيث يعانق أثير البحر ظل الرواشين العتيقة. من انحناءة نواة التمر ونسمات الحواري القديمة، نُسجت هذه القطعة لتكون لكِ أثراً ينبض بالهوية."
         </p>
 
         <!-- مشغل الصوت الفاخر التفاعلي -->
         <div class="custom-audio-container">
             <button class="play-btn" id="playBtn" onclick="toggleAudio()" aria-label="تشغيل الصوت">
-                <!-- أيقونة التشغيل الافتراضية -->
                 <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            
+
             <div class="audio-info">
                 <div class="audio-title">صوت أثير جدة</div>
                 <div class="audio-timer" id="audioTimer">00:00 / 00:18</div>
             </div>
 
-            <!-- موجات صوتية تتفاعل عند التشغيل -->
             <div class="sound-wave" id="soundWave">
                 <span></span><span></span><span></span><span></span>
             </div>
 
-            <!-- عنصر الصوت المخفي الذي يتم التحكم به بالجافاسكريبت -->
             <audio id="taleedAudio">
                 <source src="audio-jeddah.mp3?v=2" type="audio/mpeg">
                 متصفحك لا يدعم تشغيل المقطع الصوتي.
@@ -272,24 +269,24 @@
         <!-- قسم بطاقات القصة المدمجة -->
         <div class="story-card-section">
             <h3 class="card-title">بطاقة أثر القطعة | Story Card</h3>
-            
+
             <div class="cards-wrapper">
                 <!-- الوجه الأمامي -->
                 <div class="card-item">
-                    <img src="images/card-front.png" alt="بطاقة تليد - الوجه الأمامي">
-                    <p class="card-label">الوجه الأمامي</p>
+                    <img src="images/نواة جدة.jpeg" alt="بطاقة تليدة - الوجه الأمامي">
+                    <p class="card-label">الوجه الأمامي — نواة جدة</p>
                 </div>
 
                 <!-- الوجه الخلفي مع QR Code -->
                 <div class="card-item">
-                    <img src="images/card-back.png" alt="بطاقة تليد - الوجه الخلفي والرمز التفاعلي">
+                    <img src="images/الجوهر الطبيعي.jpeg" alt="بطاقة تليدة - الوجه الخلفي والرمز التفاعلي">
                     <p class="card-label">الوجه الخلفي (مسح الرمز الصوتي)</p>
                 </div>
             </div>
         </div>
 
-        <p class="footer-note">الإصدار الأول: JED-001 (نواة جدة)</p>
-        
+        <p class="footer-note">نموذج تجريبي: أثر جدة (نواة جدة)</p>
+
         <a href="index.html" class="btn-back">العودة للرئيسية</a>
     </div>
 
@@ -304,25 +301,23 @@
         function toggleAudio() {
             if (audio.paused) {
                 audio.play();
-                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; // أيقونة الإيقاف المؤقت
+                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
                 playBtn.classList.add('playing');
                 soundWave.classList.add('active');
             } else {
                 audio.pause();
-                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; // أيقونة التشغيل
+                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
                 playBtn.classList.remove('playing');
                 soundWave.classList.remove('active');
             }
         }
 
-        // تحديث العداد والموجات الصوتية عند انتهاء المقطع
         audio.addEventListener('ended', () => {
             playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
             playBtn.classList.remove('playing');
             soundWave.classList.remove('active');
         });
 
-        // تحديث العداد الزمني بالثواني
         audio.addEventListener('timeupdate', () => {
             const current = formatTime(audio.currentTime);
             const duration = isNaN(audio.duration) ? '00:18' : formatTime(audio.duration);
