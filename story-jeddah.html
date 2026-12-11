@@ -14,7 +14,7 @@
             font-family: 'Tajawal', sans-serif;
         }
         body {
-            background-color: #0E1A14; /* الأخضر الزيتي الداكن الفاخر */
+            background-color: #0E1A14;
             color: #F4F1EA;
             display: flex;
             justify-content: center;
@@ -79,8 +79,6 @@
             margin-bottom: 25px;
             font-weight: 300;
         }
-
-        /* --- مشغل صوت فاخر ومخصص --- */
         .custom-audio-container {
             background: rgba(212, 175, 55, 0.06);
             border: 1px solid rgba(212, 175, 55, 0.3);
@@ -135,7 +133,6 @@
             direction: ltr;
             display: inline-block;
         }
-        /* موجات صوتية تفاعلية */
         .sound-wave {
             display: flex;
             align-items: center;
@@ -163,7 +160,6 @@
             100% { height: 18px; }
         }
 
-        /* --- قسم عرض البطاقة --- */
         .story-card-section {
             margin: 25px 0 20px 0;
             padding-top: 25px;
@@ -207,7 +203,6 @@
             color: #D4AF37;
             font-weight: 500;
         }
-
         .footer-note {
             margin-top: 25px;
             font-size: 12px;
@@ -242,7 +237,7 @@
         <div class="coordinates">📍 21.5433° N, 39.1728° E</div>
 
         <p class="story-text">
-            "هنا جدة.. حيث يعانق أثير البحر ظل الرواشين العتيقة. من انحناءة نواة التمر ونسمات الحواري القديمة، نُسجت هذه القطعة لتكون لكِ أثراً ينبض بالهوية."
+            "هنا جدة.. حيث يعانق أثير البحر ظل الرواشين العتيقة. من انحناءة نواة التمر ونسمات الحواري القديمة، نُسجت هذه القطعة لتكون لكِ أثراً عريقاً ينبض بالهوية."
         </p>
 
         <!-- مشغل الصوت الفاخر التفاعلي -->
@@ -273,13 +268,13 @@
             <div class="cards-wrapper">
                 <!-- الوجه الأمامي -->
                 <div class="card-item">
-                    <img src="images/نواة جدة.jpeg" alt="بطاقة تليدة - الوجه الأمامي">
-                    <p class="card-label">الوجه الأمامي — نواة جدة</p>
+                    <img src="images/1.png" alt="بطاقة تليدة - الوجه الأمامي">
+                    <p class="card-label">الوجه الأمامي</p>
                 </div>
 
                 <!-- الوجه الخلفي مع QR Code -->
                 <div class="card-item">
-                    <img src="images/الجوهر الطبيعي.jpeg" alt="بطاقة تليدة - الوجه الخلفي والرمز التفاعلي">
+                    <img src="images/2.png" alt="بطاقة تليدة - الوجه الخلفي والرمز التفاعلي">
                     <p class="card-label">الوجه الخلفي (مسح الرمز الصوتي)</p>
                 </div>
             </div>
@@ -290,7 +285,6 @@
         <a href="index.html" class="btn-back">العودة للرئيسية</a>
     </div>
 
-    <!-- برمجة التحكم في الصوت والمؤثرات -->
     <script>
         const audio = document.getElementById('taleedAudio');
         const playBtn = document.getElementById('playBtn');
