@@ -3,18 +3,18 @@
 // ==========================================
 function handleFormSubmit(event) {
     event.preventDefault(); // منع إعادة تحميل الصفحة
-    
+
     const langSelect = document.getElementById('langSelect');
     const currentLang = langSelect ? langSelect.value : 'ar';
     const nameInput = document.getElementById('nameInput');
-    const name = nameInput ? nameInput.value : '';
-    
+    const name = nameInput ? nameInput.value.trim() : '';
+
     if (currentLang === 'en') {
-        alert(`Thank you for joining Taleed's waitlist, ${name}! We will reach out to you soon.`);
+        alert(`Thank you for joining Taleedah's waitlist, ${name}! We will reach out to you soon.`);
     } else {
-        alert(`شكراً لانضمامكِ لقائمة انتظار تليد يا ${name}! سنتواصل معكِ فور توفر العينة الأولى.`);
+        alert(`شكراً لانضمامكِ لقائمة انتظار تليدة يا ${name}! سنتواصل معكِ فور توفر العينات الأولى.`);
     }
-    
+
     // تفريغ الحقول بعد الإرسال
     if (nameInput) nameInput.value = '';
     const emailInput = document.getElementById('emailInput');
@@ -31,30 +31,32 @@ let activeModalData = { arTitle: '', enTitle: '', coords: '', arText: '', enText
 function openStoryModal(arTitle, enTitle, coords, arText, enText) {
     activeModalData = { arTitle, enTitle, coords, arText, enText };
     updateModalContent();
-    document.getElementById('storyModal').style.display = 'flex';
+    const modal = document.getElementById('storyModal');
+    if (modal) modal.style.display = 'flex';
 }
 
 function updateModalContent() {
     const titleEl = document.getElementById('modalTitle');
     const coordsEl = document.getElementById('modalCoords');
     const textEl = document.getElementById('modalText');
-    
+
     if (titleEl) titleEl.innerText = currentLang === 'en' ? activeModalData.enTitle : activeModalData.arTitle;
     if (coordsEl) coordsEl.innerText = activeModalData.coords;
     if (textEl) textEl.innerText = currentLang === 'en' ? activeModalData.enText : activeModalData.arText;
 }
 
 function closeStoryModal() {
-    document.getElementById('storyModal').style.display = 'none';
+    const modal = document.getElementById('storyModal');
+    if (modal) modal.style.display = 'none';
 }
 
 // إغلاق النافذة عند الضغط خارجها
-window.onclick = function(event) {
+window.addEventListener('click', function (event) {
     const modal = document.getElementById('storyModal');
-    if (event.target == modal) {
-        modal.style.display = "none";
+    if (modal && event.target === modal) {
+        modal.style.display = 'none';
     }
-}
+});
 
 // ==========================================
 // 3. دالة تغيير اللغة (عربي / إنجليزي) وتحديث الخط والاتجاه
@@ -62,7 +64,7 @@ window.onclick = function(event) {
 function changeLanguage(lang) {
     currentLang = lang; // تحديث اللغة العامة للنافذة أيضاً
     const htmlTag = document.documentElement;
-    
+
     // تغيير اتجاه الصفحة والخط بناءً على اللغة
     if (lang === 'en') {
         htmlTag.setAttribute('dir', 'ltr');
@@ -87,13 +89,13 @@ function changeLanguage(lang) {
     // تغيير النصوص التوضيحية لمدخلات نموذج التسجيل (Placeholders)
     const nameInput = document.getElementById('nameInput');
     const emailInput = document.getElementById('emailInput');
-    
+
     if (lang === 'en') {
         if (nameInput) nameInput.placeholder = "Your Full Name";
-        if (emailInput) nameInput.placeholder = "Email Address or Phone Number";
+        if (emailInput) emailInput.placeholder = "Email Address or Phone Number";
     } else {
         if (nameInput) nameInput.placeholder = "الاسم الكريم";
-        if (emailInput) nameInput.placeholder = "البريد الإلكتروني أو رقم الجوال";
+        if (emailInput) emailInput.placeholder = "البريد الإلكتروني أو رقم الجوال";
     }
 
     // تحديث محتوى النافذة المنبثقة فوراً إذا كانت مفتوحة حالياً
@@ -104,12 +106,12 @@ function changeLanguage(lang) {
 }
 
 // ==========================================
-// 4. دالة مبدل طرق الارتداء التفاعلي لقلادة الرواشين
+// 4. دالة مبدل طرق الارتداء والتصميم التفاعلي
 // ==========================================
 function switchWearOption(side) {
     const imgElement = document.getElementById('modularPendantImg');
     const buttons = document.querySelectorAll('.modular-toggle-container .toggle-btn');
-    
+
     if (!imgElement) return;
 
     // إعادة تطبيق تأثير الانتقال البصري (Fade-in)
@@ -118,13 +120,13 @@ function switchWearOption(side) {
     imgElement.classList.add('fade-in-img');
 
     if (side === 'side1') {
-        imgElement.src = 'images/rawashin-interactive.png.jpg';
+        imgElement.src = 'images/نواة جدة.jpeg';
         if (buttons.length >= 2) {
             buttons[0].classList.add('active');
             buttons[1].classList.remove('active');
         }
     } else if (side === 'side2') {
-        imgElement.src = 'images/natural-core-collection.png.jpg'; 
+        imgElement.src = 'images/الجوهر الطبيعي.jpeg';
         if (buttons.length >= 2) {
             buttons[1].classList.add('active');
             buttons[0].classList.remove('active');
