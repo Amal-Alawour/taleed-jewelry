@@ -3,24 +3,39 @@
 // ==========================================
 const TALEEDAH_PRODUCTS = {
     jed: {
-        ar: 'نواة جدة', en: 'Jeddah Date Pit', code: 'JED-001', chain: true,
-        stonesAr: 'عين النمر مع لمسات زركون', stonesEn: "Tiger's Eye with zircon accents",
+        ar: 'قلادة نواة جدة', en: 'Jeddah Date Pit Pendant', code: 'JED-001', chain: true,
+        stonesAr: 'عين النمر الطبيعي (كابوشون) مع زركونيا بيضاء وخضراء', stonesEn: "Natural Tiger's Eye cabochon with white & green cubic zirconia",
         inspoAr: 'نواة التمر والرواشين الحجازية', inspoEn: 'Date pit & Hijazi Rawasheen'
     },
     natural: {
-        ar: 'الجوهر الطبيعي', en: 'Natural Core', code: 'JED-NC1', chain: true,
-        stonesAr: 'عين النمر وأحجار ملونة', stonesEn: "Tiger's Eye & colored stones",
-        inspoAr: 'ورق السدر وخطوط الرواشين', inspoEn: 'Sidr leaves & Rawasheen lines'
+        ar: 'قلادة الجوهر الطبيعي', en: 'Natural Core Pendant', code: 'JED-N01', chain: true,
+        stonesAr: 'سترين طبيعي مع زركونيا خضراء', stonesEn: 'Natural citrine with green cubic zirconia',
+        inspoAr: 'نواة التمر وورق السدر', inspoEn: 'Date pit & Sidr leaves'
     },
-    heritage: {
-        ar: 'تليدة العريقة', en: 'Taleedah Heritage', code: 'TLD-H01', chain: true,
-        stonesAr: 'عقيق بني وسترين عسلي', stonesEn: 'Brown agate & honey citrine',
-        inspoAr: 'البن الخولاني ونواة التمر والسدر', inspoEn: 'Khawlani coffee, date pit & Sidr'
+    rawashin: {
+        ar: 'قلادة الرواشين المتحركة', en: 'Rawashin Interactive Pendant', code: 'JED-R01', chain: true,
+        stonesAr: 'عقيق أحمر طبيعي مع حلقة زركونيا', stonesEn: 'Natural carnelian with a cubic zirconia ring',
+        inspoAr: 'نقوش الرواشين الحجازية، بوجهين للارتداء', inspoEn: 'Hijazi Rawasheen patterns, reversible'
+    },
+    khawlani: {
+        ar: 'قلادة البن الخولاني', en: 'Khawlani Coffee Pendant', code: 'JED-K01', chain: true,
+        stonesAr: 'عقيق أحمر وسترين طبيعي مع زركونيا خضراء', stonesEn: 'Natural carnelian & citrine with green cubic zirconia',
+        inspoAr: 'حبات وأغصان البن الخولاني', inspoEn: 'Khawlani coffee beans & branches'
+    },
+    dateseed: {
+        ar: 'قلادة نواة التمر', en: 'Date Seed Pendant', code: 'JED-D01', chain: true,
+        stonesAr: 'عين النمر الطبيعي مع زركونيا بيضاء', stonesEn: "Natural Tiger's Eye with white cubic zirconia",
+        inspoAr: 'شكل نواة التمر وخطّها', inspoEn: 'The date seed form & groove'
+    },
+    sidr: {
+        ar: 'قلادة السدر', en: 'Sidr Pendant', code: 'JED-S01', chain: true,
+        stonesAr: 'أوراق بمينا خضراء، مع لؤلؤة مياه عذبة وزركونيا', stonesEn: 'Green enamel leaves, freshwater pearl & cubic zirconia',
+        inspoAr: 'أوراق شجرة السدر', inspoEn: 'Sidr tree leaves'
     },
     keychain: {
-        ar: 'دلاية المفاتيح', en: 'Key Charm', code: 'TLD-KC1', chain: false,
-        stonesAr: 'فيروز وعين النمر', stonesEn: "Turquoise & Tiger's Eye",
-        inspoAr: 'الرواشين وروح البحر الأحمر', inspoEn: 'Rawasheen & the Red Sea spirit'
+        ar: 'دلاية المفاتيح التراثية', en: 'Heritage Key Charm', code: 'TLD-KC1', chain: false,
+        stonesAr: 'فيروز مُعالَج (مثبّت) وعين النمر الطبيعي', stonesEn: "Stabilized turquoise & natural Tiger's Eye",
+        inspoAr: 'الرواشين والنخلة وروح البحر الأحمر', inspoEn: 'Rawasheen, the palm & the Red Sea spirit'
     }
 };
 
@@ -154,9 +169,31 @@ document.addEventListener('DOMContentLoaded', () => {
             const en = langSelect.value === 'en';
             document.getElementById('certNameAr').placeholder = en ? 'Name in Arabic' : 'الاسم بالعربية';
             document.getElementById('giftFrom').placeholder = en ? 'Gift from (optional)' : 'مُهداة من (اختياري)';
+            document.querySelectorAll('#productSelect optgroup').forEach(g => { g.label = g.getAttribute(en ? 'data-en-label' : 'data-ar-label'); });
             updateCertificate();
         }, 0);
     });
 
     updateCertificate();
 });
+
+// معاينة صورة القطعة حسب المعدن
+const PIECE_IMAGES = {
+    jed: 'jeddah-date-pit', natural: 'natural-core', rawashin: 'natural-core',
+    khawlani: 'taleedah-heritage', dateseed: 'taleedah-heritage', sidr: 'taleedah-heritage',
+    keychain: 'key-charm'
+};
+function updatePiecePreview() {
+    const key = document.getElementById('productSelect').value;
+    const metal = getChecked('metal');
+    const silver = metal === 'silver';
+    const img = document.getElementById('piecePreviewImg');
+    if (!img) return;
+    img.src = `images/${PIECE_IMAGES[key] || 'jeddah-date-pit'}${silver ? '-silver' : ''}.jpg`;
+    const en = certLang() === 'en';
+    document.getElementById('piecePreviewCap').textContent = silver
+        ? (en ? 'Shown in 925 sterling silver' : 'معروضة بالفضة الاسترلينية 925')
+        : (en ? 'Shown in 18k gold finish' : 'معروضة بالطلاء الذهبي عيار 18');
+}
+const _origUpdateCert = updateCertificate;
+updateCertificate = function () { _origUpdateCert(); updatePiecePreview(); };

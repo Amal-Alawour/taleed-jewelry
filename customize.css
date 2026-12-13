@@ -213,3 +213,12 @@ html[dir="ltr"] .certificate { direction: rtl; }
     .cert-footer { grid-template-columns: 1.4fr auto auto; }
     .cert-meta { grid-column: auto; }
 }
+
+.qr-link { display: inline-block; line-height: 0; border: 3px solid #0E1A14; border-radius: 2px; }
+.qr-svg { display: block; }
+.modal-listen { display: block; margin: 0 auto 14px; width: fit-content; color: #D4AF37; border: 1px solid #D4AF37; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: bold; }
+.modal-listen:hover { background: rgba(212,175,55,0.12); }
+
+.piece-preview { margin: 14px 0 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(212,175,55,.35); background:#f7f1e3; }
+.piece-preview img { display:block; width:100%; aspect-ratio: 3/2; object-fit: cover; transition: opacity .3s; }
+.piece-preview figcaption { font-size: 12px; text-align:center; padding: 6px; color:#7a6a45; }

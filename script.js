@@ -124,13 +124,13 @@ function switchWearOption(side) {
     imgElement.classList.add('fade-in-img');
 
     if (side === 'side1') {
-        imgElement.src = 'images/نواة جدة.jpeg';
+        imgElement.src = 'images/jeddah-date-pit.jpg';
         if (buttons.length >= 2) {
             buttons[0].classList.add('active');
             buttons[1].classList.remove('active');
         }
     } else if (side === 'side2') {
-        imgElement.src = 'images/الجوهر الطبيعي.jpeg';
+        imgElement.src = 'images/natural-core.jpg';
         if (buttons.length >= 2) {
             buttons[1].classList.add('active');
             buttons[0].classList.remove('active');
