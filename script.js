@@ -9,6 +9,10 @@ function handleFormSubmit(event) {
     const nameInput = document.getElementById('nameInput');
     const name = nameInput ? nameInput.value.trim() : '';
 
+    // بيانات التخصيص (القطعة، المعدن، طول السلسلة، الاسم على الشهادة)
+    const custom = (typeof getCustomizationData === 'function') ? getCustomizationData() : null;
+    if (custom) console.log('Taleedah order interest:', { name, contact: (document.getElementById('emailInput') || {}).value, ...custom });
+
     if (currentLang === 'en') {
         alert(`Thank you for joining Taleedah's waitlist, ${name}! We will reach out to you soon.`);
     } else {

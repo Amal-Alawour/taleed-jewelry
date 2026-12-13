@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">تليدة | مجوهرات معاصرة مستوحاة من التراث</title>
     <!-- استيراد الخطوط والأيقونات -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Montserrat:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="customize.css">
     <style>
         .story-modal {
             display: none;
@@ -96,6 +97,7 @@
         <div class="header-right">
             <nav style="display: inline-block; margin-left: 15px; margin-right: 15px;">
                 <a href="about.html" style="color: #D4AF37; text-decoration: none; font-size: 14px; font-weight: 500;" data-ar="عن تليدة" data-en="About Taleedah">عن تليدة</a>
+                <a href="#customize" style="color: #D4AF37; text-decoration: none; font-size: 14px; font-weight: 500; margin-right: 15px;" data-ar="صممي قطعتك" data-en="Customize">صممي قطعتك</a>
             </nav>
             <div class="lang-selector">
                 <select id="langSelect" onchange="changeLanguage(this.value)">
@@ -157,7 +159,7 @@
                     </div>
                     <div class="product-actions">
                         <span class="price" data-ar="نموذج تجريبي — قيد التقييم" data-en="Prototype — In Testing">نموذج تجريبي — قيد التقييم</span>
-                        <a href="#order" class="add-to-cart-btn"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
+                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('jed')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
                     </div>
                 </div>
             </div>
@@ -178,7 +180,7 @@
                     </div>
                     <div class="product-actions">
                         <span class="price" data-ar="نموذج تجريبي — قيد التقييم" data-en="Prototype — In Testing">نموذج تجريبي — قيد التقييم</span>
-                        <a href="#order" class="add-to-cart-btn"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
+                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('natural')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
                     </div>
                 </div>
             </div>
@@ -199,7 +201,7 @@
                     </div>
                     <div class="product-actions">
                         <span class="price" data-ar="نموذج تجريبي — قيد التقييم" data-en="Prototype — In Testing">نموذج تجريبي — قيد التقييم</span>
-                        <a href="#order" class="add-to-cart-btn"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
+                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('heritage')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
                     </div>
                 </div>
             </div>
@@ -220,7 +222,7 @@
                     </div>
                     <div class="product-actions">
                         <span class="price" data-ar="نموذج تجريبي — قيد التقييم" data-en="Prototype — In Testing">نموذج تجريبي — قيد التقييم</span>
-                        <a href="#order" class="add-to-cart-btn"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
+                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('keychain')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
                     </div>
                 </div>
             </div>
@@ -249,6 +251,135 @@
         </div>
     </section>
 
+        <!-- قسم تخصيص القطعة وشهادة الأصالة -->
+    <section id="customize" class="customize-section">
+        <div class="customize-head">
+            <span class="teaser-badge" data-ar="✨ خاص بقطعتكِ" data-en="✨ Made for You">✨ خاص بقطعتكِ</span>
+            <h2 data-ar="صممي قطعتكِ واحصلي على شهادة باسمكِ" data-en="Customize Your Piece & Get a Certificate in Your Name">صممي قطعتكِ واحصلي على شهادة باسمكِ</h2>
+            <p data-ar="اختاري القطعة ونوع المعدن وطول السلسلة، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ." data-en="Choose your piece, metal and chain length, and preview the authenticity certificate that will accompany it.">اختاري القطعة ونوع المعدن وطول السلسلة، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ.</p>
+        </div>
+
+        <div class="customize-grid">
+            <!-- الخيارات -->
+            <div class="options-panel">
+                <div class="opt-group">
+                    <label class="opt-label" data-ar="١. القطعة" data-en="1. Piece">١. القطعة</label>
+                    <select id="productSelect" onchange="updateCertificate()">
+                        <option value="jed" data-ar="نواة جدة — JED-001" data-en="Jeddah Date Pit — JED-001">نواة جدة — JED-001</option>
+                        <option value="natural" data-ar="الجوهر الطبيعي — JED-NC1" data-en="Natural Core — JED-NC1">الجوهر الطبيعي — JED-NC1</option>
+                        <option value="heritage" data-ar="تليدة العريقة — TLD-H01" data-en="Taleedah Heritage — TLD-H01">تليدة العريقة — TLD-H01</option>
+                        <option value="keychain" data-ar="دلاية المفاتيح — TLD-KC1" data-en="Key Charm — TLD-KC1">دلاية المفاتيح — TLD-KC1</option>
+                    </select>
+                </div>
+
+                <div class="opt-group">
+                    <span class="opt-label" data-ar="٢. نوع المعدن" data-en="2. Metal">٢. نوع المعدن</span>
+                    <div class="choice-cards" id="metalChoices">
+                        <label class="choice-card">
+                            <input type="radio" name="metal" value="silver" checked onchange="updateCertificate()">
+                            <span class="swatch swatch-silver"></span>
+                            <span class="choice-title" data-ar="فضة عيار 925" data-en="925 Sterling Silver">فضة عيار 925</span>
+                            <span class="choice-note" data-ar="فضة استرلينية أصلية، لطيفة على البشرة" data-en="Genuine sterling silver, skin-friendly">فضة استرلينية أصلية، لطيفة على البشرة</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="metal" value="silver-gold" onchange="updateCertificate()">
+                            <span class="swatch swatch-vermeil"></span>
+                            <span class="choice-title" data-ar="فضة 925 مطلية بالذهب" data-en="Gold-Plated 925 Silver">فضة 925 مطلية بالذهب</span>
+                            <span class="choice-note" data-ar="قلب فضي بطلاء ذهب عيار 18" data-en="Silver core with 18K gold plating">قلب فضي بطلاء ذهب عيار 18</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="metal" value="plated" onchange="updateCertificate()">
+                            <span class="swatch swatch-gold"></span>
+                            <span class="choice-title" data-ar="مطلي بالذهب" data-en="Gold-Plated">مطلي بالذهب</span>
+                            <span class="choice-note" data-ar="نحاس مطلي بذهب عيار 18، الخيار الأخف سعراً" data-en="18K gold-plated brass, the most accessible option">نحاس مطلي بذهب عيار 18، الخيار الأخف سعراً</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="opt-group" id="chainGroup">
+                    <span class="opt-label" data-ar="٣. طول السلسلة" data-en="3. Chain Length">٣. طول السلسلة</span>
+                    <div class="length-pills">
+                        <label class="pill"><input type="radio" name="chain" value="40" onchange="updateCertificate()"><span>40 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                        <label class="pill"><input type="radio" name="chain" value="45" checked onchange="updateCertificate()"><span>45 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                        <label class="pill"><input type="radio" name="chain" value="50" onchange="updateCertificate()"><span>50 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                        <label class="pill"><input type="radio" name="chain" value="55" onchange="updateCertificate()"><span>55 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                        <label class="pill"><input type="radio" name="chain" value="60" onchange="updateCertificate()"><span>60 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                    </div>
+                    <p class="length-hint" id="lengthHint"></p>
+                    <div class="neck-guide" aria-hidden="true">
+                        <svg viewBox="0 0 200 150" width="100%" height="130">
+                            <path d="M70 10 Q70 40 40 55 L20 70 L20 150 M130 10 Q130 40 160 55 L180 70 L180 150" fill="none" stroke="#c9c2b4" stroke-width="2"/>
+                            <path id="g40" d="M75 30 Q100 62 125 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
+                            <path id="g45" d="M74 30 Q100 78 126 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
+                            <path id="g50" d="M73 30 Q100 94 127 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
+                            <path id="g55" d="M72 30 Q100 112 128 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
+                            <path id="g60" d="M71 30 Q100 130 129 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="opt-group">
+                    <label class="opt-label" for="certNameAr" data-ar="٤. الاسم على الشهادة" data-en="4. Name on Certificate">٤. الاسم على الشهادة</label>
+                    <input type="text" id="certNameAr" maxlength="30" placeholder="الاسم بالعربية" oninput="updateCertificate()">
+                    <input type="text" id="certNameEn" maxlength="30" placeholder="Name in English" dir="ltr" oninput="updateCertificate()" style="margin-top:8px;">
+                    <label class="gift-check"><input type="checkbox" id="isGift" onchange="updateCertificate()"> <span data-ar="هذه القطعة هدية" data-en="This piece is a gift">هذه القطعة هدية</span></label>
+                    <input type="text" id="giftFrom" maxlength="30" placeholder="مُهداة من (اختياري)" oninput="updateCertificate()" style="display:none; margin-top:8px;">
+                </div>
+            </div>
+
+            <!-- معاينة الشهادة -->
+            <div class="cert-wrap">
+                <div class="certificate" id="certificate">
+                    <div class="cert-border">
+                        <div class="cert-corner tl"></div><div class="cert-corner tr"></div><div class="cert-corner bl"></div><div class="cert-corner br"></div>
+                        <div class="cert-brand">تَلِيدَة <span>TALEEDAH</span></div>
+                        <div class="cert-title">شهادة أصالة وأثر</div>
+                        <div class="cert-subtitle">Certificate of Authenticity &amp; Legacy</div>
+                        <div class="cert-divider"><span>◆</span></div>
+                        <p class="cert-presented">تُمنح هذه الشهادة إلى · Presented to</p>
+                        <div class="cert-name" id="cName">اسم العميلة</div>
+                        <div class="cert-name-en" id="cNameEn">Customer Name</div>
+                        <div class="cert-gift" id="cGift"></div>
+
+                        <table class="cert-table">
+                            <tr><th>القطعة<small>Piece</small></th><td id="cPiece"></td></tr>
+                            <tr><th>المعدن<small>Metal</small></th><td id="cMetal"></td></tr>
+                            <tr id="cChainRow"><th>طول السلسلة<small>Chain</small></th><td id="cChain"></td></tr>
+                            <tr><th>الأحجار<small>Stones</small></th><td id="cStones"></td></tr>
+                            <tr><th>الإلهام<small>Inspiration</small></th><td id="cInspo"></td></tr>
+                        </table>
+
+                        <div class="cert-footer">
+                            <div class="cert-meta">
+                                <div><span>رقم الشهادة · No.</span><b id="cSerial"></b></div>
+                                <div><span>تاريخ الإصدار · Date</span><b id="cDate"></b></div>
+                                <div><span>الأثر · Origin</span><b dir="ltr">📍 21.4858° N, 39.1925° E</b></div>
+                            </div>
+                            <div class="cert-seal">
+                                <svg viewBox="0 0 100 100" width="84" height="84">
+                                    <circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                                    <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="2 3"/>
+                                    <path d="M50 24 C63 38 63 62 50 76 C37 62 37 38 50 24 Z" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                                    <line x1="50" y1="30" x2="50" y2="70" stroke="#D4AF37" stroke-width="1"/>
+                                </svg>
+                                <span>ختم تليدة</span>
+                            </div>
+                            <div class="cert-qr">
+                                <div class="qr-box" aria-hidden="true"></div>
+                                <span>امسحي لسماع الحكاية<br>Scan for the story</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-actions">
+                    <button type="button" class="btn" onclick="window.print()" data-ar="حفظ / طباعة الشهادة" data-en="Save / Print Certificate">حفظ / طباعة الشهادة</button>
+                    <a href="#order" class="btn btn-outline" data-ar="تأكيد الاختيار والتسجيل ⟵" data-en="Confirm & Register ⟶">تأكيد الاختيار والتسجيل ⟵</a>
+                </div>
+                <p class="cert-note" data-ar="* معاينة توضيحية؛ تُصدر الشهادة الأصلية برقم تسلسلي فريد وتُرفق مع القطعة." data-en="* Illustrative preview; the original certificate is issued with a unique serial number and shipped with the piece.">* معاينة توضيحية؛ تُصدر الشهادة الأصلية برقم تسلسلي فريد وتُرفق مع القطعة.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- قسم الطلب المسبق -->
     <section id="order">
         <div class="waitlist">
@@ -256,7 +387,8 @@
             <p data-ar="الموقع حالياً في مرحلة التجربة والعمل؛ سجلي بياناتك لنضمك إلى قائمة المهتمين ونخبرك فور توفر العينات الأولى." data-en="The site is currently in testing; register your details to join the interest list and be notified when first samples arrive.">الموقع حالياً في مرحلة التجربة والعمل؛ سجلي بياناتك لنضمك إلى قائمة المهتمين ونخبرك فور توفر العينات الأولى.</p>
             <form onsubmit="handleFormSubmit(event)">
                 <input type="text" id="nameInput" placeholder="الاسم الكريم" required data-ar-placeholder="الاسم الكريم" data-en-placeholder="Full Name">
-                <input type="email" id="emailInput" placeholder="البريد الإلكتروني أو رقم الجوال" required data-ar-placeholder="البريد الإلكتروني أو رقم الجوال" data-en-placeholder="Email or Phone Number">
+                <input type="text" id="emailInput" placeholder="البريد الإلكتروني أو رقم الجوال" required data-ar-placeholder="البريد الإلكتروني أو رقم الجوال" data-en-placeholder="Email or Phone Number">
+                <div id="orderSummary" class="order-summary"></div>
                 <button type="submit" class="btn" style="background-color: #D4AF37; color: #2C3E35;" data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</button>
             </form>
         </div>
@@ -282,5 +414,6 @@
 
     <!-- استدعاء ملف الجافاسكريبت الموحد -->
     <script src="script.js"></script>
+    <script src="customize.js"></script>
 </body>
 </html>
