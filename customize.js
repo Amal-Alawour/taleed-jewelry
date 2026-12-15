@@ -419,3 +419,17 @@ function updateCertificate() {
 
 document.addEventListener('DOMContentLoaded', updateCertificate);
 </script>
+document.querySelectorAll('input[name="chain"]').forEach(radio => {
+    radio.addEventListener('change', function () {
+        const lang = document.getElementById('langSelect')?.value || 'ar';
+        updateNeckGuide(this.value, lang);
+        const cChain = document.getElementById('cChain');
+        const cChainRow = document.getElementById('cChainRow');
+        if (cChainRow) cChainRow.style.display = '';
+        if (cChain) {
+            cChain.textContent = (this.value === 'none')
+                ? 'بدون سلسلة · Without chain'
+                : `${this.value} سم · ${this.value} cm`;
+        }
+    });
+});
