@@ -31,18 +31,13 @@ const TALEEDAH_PRODUCTS = {
         ar: 'قلادة السدر', en: 'Sidr Pendant', code: 'JED-S01', chain: true,
         stonesAr: 'أوراق بمينا خضراء، مع لؤلؤة مياه عذبة وزركونيا', stonesEn: 'Green enamel leaves, freshwater pearl & cubic zirconia',
         inspoAr: 'أوراق شجرة السدر', inspoEn: 'Sidr tree leaves'
-    },
-    keychain: {
-        ar: 'دلاية المفاتيح التراثية', en: 'Heritage Key Charm', code: 'TLD-KC1', chain: false,
-        stonesAr: 'فيروز مُعالَج (مثبّت) وعين النمر الطبيعي', stonesEn: "Stabilized turquoise & natural Tiger's Eye",
-        inspoAr: 'الرواشين والنخلة وروح البحر الأحمر', inspoEn: 'Rawasheen, the palm & the Red Sea spirit'
     }
 };
 
 const TALEEDAH_METALS = {
     'silver':      { ar: 'فضة استرلينية عيار 925', en: '925 Sterling Silver' },
-    'silver-gold': { ar: 'فضة 925 مطلية بذهب عيار 18', en: '18K Gold-Plated 925 Silver' },
-    'plated':      { ar: 'نحاس مطلي بذهب عيار 18', en: '18K Gold-Plated Brass' }
+    'silver-gold': { ar: 'فضة 925 بتشطيب ذهبي', en: '925 Silver, Gold Finish' },
+    'plated':      { ar: 'تشطيب ذهبي', en: 'Gold Finish' }
 };
 
 const CHAIN_HINTS = {
@@ -69,6 +64,7 @@ function updateCertificate() {
     const lang = certLang();
     const productKey = document.getElementById('productSelect').value;
     const p = TALEEDAH_PRODUCTS[productKey];
+    if (!p) return;
     const metal = TALEEDAH_METALS[getChecked('metal')];
     const chain = getChecked('chain');
 
@@ -106,9 +102,7 @@ function updateCertificate() {
     } else {
         chainGroup.classList.add('chain-disabled');
         chainRow.style.display = 'none';
-        document.getElementById('lengthHint').textContent = lang === 'en'
-            ? 'Not applicable: the key charm comes with a removable clasp ring.'
-            : 'لا ينطبق: دلاية المفاتيح تأتي بحلقة تعليق قابلة للفك.';
+        document.getElementById('lengthHint').textContent = lang === 'en' ? 'Not applicable.' : 'لا ينطبق.';
     }
 
     document.getElementById('cSerial').textContent = certSerial;
@@ -180,8 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // معاينة صورة القطعة حسب المعدن
 const PIECE_IMAGES = {
     jed: 'jeddah-date-pit', natural: 'natural-core', rawashin: 'natural-core',
-    khawlani: 'taleedah-heritage', dateseed: 'taleedah-heritage', sidr: 'taleedah-heritage',
-    keychain: 'key-charm'
+    khawlani: 'taleedah-heritage', dateseed: 'taleedah-heritage', sidr: 'taleedah-heritage'
 };
 function updatePiecePreview() {
     const key = document.getElementById('productSelect').value;
@@ -193,7 +186,7 @@ function updatePiecePreview() {
     const en = certLang() === 'en';
     document.getElementById('piecePreviewCap').textContent = silver
         ? (en ? 'Shown in 925 sterling silver' : 'معروضة بالفضة الاسترلينية 925')
-        : (en ? 'Shown in 18k gold finish' : 'معروضة بالطلاء الذهبي عيار 18');
+        : (en ? 'Shown in gold finish' : 'معروضة بالتشطيب الذهبي');
 }
 const _origUpdateCert = updateCertificate;
 updateCertificate = function () { _origUpdateCert(); updatePiecePreview(); };
