@@ -190,3 +190,232 @@ function updatePiecePreview() {
 }
 const _origUpdateCert = updateCertificate;
 updateCertificate = function () { _origUpdateCert(); updatePiecePreview(); };
+
+<script>
+const CATALOG = {
+    jed: {
+        nameAr: 'قلادة نواة جدة — JED-001',
+        nameEn: 'Jeddah Date Pit Pendant — JED-001',
+        stonesAr: 'أحجار مختارة حسب الإصدار',
+        stonesEn: 'Selected stones per edition',
+        inspoAr: 'نواة التمر والرواشين الحجازية',
+        inspoEn: 'Date pit & Hijazi Rawasheen',
+        imgSilver: 'images/jeddah-date-pit-silver.jpg',
+        imgGold: 'images/jeddah-date-pit.jpg',
+        hasChain: true
+    },
+    natural: {
+        nameAr: 'قلادة الجوهر الطبيعي — JED-N01',
+        nameEn: 'Natural Core Pendant — JED-N01',
+        stonesAr: 'أحجار مختارة بإطار مخفف',
+        stonesEn: 'Selected stones in light frame',
+        inspoAr: 'الرواشين والطبيعة',
+        inspoEn: 'Rawasheen & nature',
+        imgSilver: 'images/natural-core-silver.jpg',
+        imgGold: 'images/natural-core.jpg',
+        hasChain: true
+    },
+    rawashin: {
+        nameAr: 'قلادة الرواشين المتحركة — JED-R01',
+        nameEn: 'Rawashin Interactive Pendant — JED-R01',
+        stonesAr: 'لمسات أحجار مختارة',
+        stonesEn: 'Selected stone accents',
+        inspoAr: 'الرواشين الحجازية',
+        inspoEn: 'Hijazi Rawasheen',
+        imgSilver: 'images/natural-core-silver.jpg',
+        imgGold: 'images/natural-core.jpg',
+        hasChain: true
+    },
+    khawlani: {
+        nameAr: 'قلادة البن الخولاني — JED-K01',
+        nameEn: 'Khawlani Coffee Pendant — JED-K01',
+        stonesAr: 'أحجار مختارة',
+        stonesEn: 'Selected stones',
+        inspoAr: 'البن الخولاني ونواة التمر والسدر',
+        inspoEn: 'Khawlani coffee, date pit & Sidr',
+        imgSilver: 'images/taleedah-heritage-silver.jpg',
+        imgGold: 'images/taleedah-heritage.jpg',
+        hasChain: true
+    },
+    dateseed: {
+        nameAr: 'قلادة نواة التمر — JED-D01',
+        nameEn: 'Date Seed Pendant — JED-D01',
+        stonesAr: 'أحجار مختارة',
+        stonesEn: 'Selected stones',
+        inspoAr: 'نواة التمر',
+        inspoEn: 'Date seed',
+        imgSilver: 'images/taleedah-heritage-silver.jpg',
+        imgGold: 'images/taleedah-heritage.jpg',
+        hasChain: true
+    },
+    sidr: {
+        nameAr: 'قلادة السدر — JED-S01',
+        nameEn: 'Sidr Pendant — JED-S01',
+        stonesAr: 'أحجار مختارة',
+        stonesEn: 'Selected stones',
+        inspoAr: 'شجرة السدر',
+        inspoEn: 'Sidr tree',
+        imgSilver: 'images/taleedah-heritage-silver.jpg',
+        imgGold: 'images/taleedah-heritage.jpg',
+        hasChain: true
+    },
+    watch: {
+        nameAr: 'تعليقات ساعات أبل — TLD-W01',
+        nameEn: 'Apple Watch Charms — TLD-W01',
+        stonesAr: 'أحجار مختارة وفصوص دقيقة',
+        stonesEn: 'Selected stones & fine accents',
+        inspoAr: 'الرواشين والبذور',
+        inspoEn: 'Rawasheen & seeds',
+        imgSilver: 'images/ساعات.jpeg',
+        imgGold: 'images/ساعات.jpeg',
+        hasChain: false
+    }
+};
+
+const METALS = {
+    silver: {
+        ar: 'فضة عيار 925',
+        en: '925 Sterling Silver'
+    },
+    'silver-gold': {
+        ar: 'فضة 925 بتشطيب ذهبي',
+        en: '925 Silver, Gold Finish'
+    },
+    plated: {
+        ar: 'تشطيب ذهبي',
+        en: 'Gold Finish'
+    }
+};
+
+const LENGTH_HINTS = {
+    '40': 'قصير جداً (Choker) — يقع أعلى الترقوة',
+    '45': 'كلاسيكي — يقع عند قاعدة العنق / الترقوة',
+    '50': 'متوسط — ينسدل أسفل الترقوة قليلاً',
+    '55': 'طويل نسبياً — مناسب فوق الملابس العلوية',
+    '60': 'طويل — ينسدل بوضوح على الصدر'
+};
+
+function selectProduct(prodKey) {
+    const select = document.getElementById('productSelect');
+    if (select && CATALOG[prodKey]) {
+        select.value = prodKey;
+        updateCertificate();
+    }
+}
+
+function updateNeckGuide(selectedLength) {
+    const lengths = ['40', '45', '50', '55', '60'];
+    lengths.forEach(len => {
+        const path = document.getElementById('g' + len);
+        if (!path) return;
+        if (len === selectedLength) {
+            path.setAttribute('stroke', '#D4AF37');
+            path.setAttribute('stroke-width', '3.5');
+        } else {
+            path.setAttribute('stroke', '#e3dccd');
+            path.setAttribute('stroke-width', '2');
+        }
+    });
+
+    const hintEl = document.getElementById('lengthHint');
+    if (hintEl) {
+        hintEl.textContent = LENGTH_HINTS[selectedLength] || '';
+    }
+}
+
+function updateCertificate() {
+    const select = document.getElementById('productSelect');
+    const prodKey = (select && CATALOG[select.value]) ? select.value : 'jed';
+    const item = CATALOG[prodKey];
+
+    const metalInput = document.querySelector('input[name="metal"]:checked');
+    const metalKey = (metalInput && METALS[metalInput.value]) ? metalInput.value : 'silver';
+    const metal = METALS[metalKey];
+
+    const chainInput = document.querySelector('input[name="chain"]:checked');
+    const chainVal = chainInput ? chainInput.value : '45';
+
+    const nameAr = (document.getElementById('certNameAr')?.value || '').trim();
+    const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
+    const isGift = !!document.getElementById('isGift')?.checked;
+    const giftFrom = (document.getElementById('giftFrom')?.value || '').trim();
+
+    const giftInput = document.getElementById('giftFrom');
+    if (giftInput) {
+        giftInput.style.display = isGift ? 'block' : 'none';
+    }
+
+    // تحديث معاينة الصورة
+    const previewImg = document.getElementById('piecePreviewImg');
+    if (previewImg) {
+        previewImg.src = (metalKey === 'silver') ? item.imgSilver : item.imgGold;
+    }
+
+    // تحديث الأسماء والهدية
+    const cName = document.getElementById('cName');
+    const cNameEn = document.getElementById('cNameEn');
+    const cGift = document.getElementById('cGift');
+    const cVoiceFor = document.getElementById('cVoiceFor');
+
+    if (cName) cName.textContent = nameAr || 'اسم العميلة';
+    if (cNameEn) cNameEn.textContent = nameEn || 'Customer Name';
+
+    if (cGift) {
+        if (isGift) {
+            cGift.textContent = giftFrom ? `هدية مقدمة من: ${giftFrom}` : 'هدية خاصة';
+        } else {
+            cGift.textContent = '';
+        }
+    }
+
+    if (cVoiceFor) {
+        cVoiceFor.textContent = nameAr ? `رسالة خاصة باسم ${nameAr}` : 'رسالة خاصة باسمكِ';
+    }
+
+    // تحديث جدول الشهادة
+    const cPiece = document.getElementById('cPiece');
+    const cMetal = document.getElementById('cMetal');
+    const cChainRow = document.getElementById('cChainRow');
+    const cChain = document.getElementById('cChain');
+    const cStones = document.getElementById('cStones');
+    const cInspo = document.getElementById('cInspo');
+
+    if (cPiece) cPiece.textContent = `${item.nameAr} · ${item.nameEn}`;
+    if (cMetal) cMetal.textContent = `${metal.ar} · ${metal.en}`;
+
+    if (cChainRow && cChain) {
+        if (item.hasChain) {
+            cChainRow.style.display = '';
+            cChain.textContent = `${chainVal} سم / cm`;
+        } else {
+            cChainRow.style.display = 'none';
+        }
+    }
+
+    if (cStones) cStones.textContent = `${item.stonesAr} · ${item.stonesEn}`;
+    if (cInspo) cInspo.textContent = `${item.inspoAr} · ${item.inspoEn}`;
+
+    // تحديث الرقم التسلسلي والتاريخ
+    const cSerial = document.getElementById('cSerial');
+    const cDate = document.getElementById('cDate');
+    if (cSerial && !cSerial.textContent) {
+        cSerial.textContent = `TLD-${prodKey.toUpperCase()}-2026`;
+    }
+    if (cDate && !cDate.textContent) {
+        cDate.textContent = new Date().toLocaleDateString('ar-SA');
+    }
+
+    // تحديث رسم الطول
+    updateNeckGuide(chainVal);
+
+    // تحديث ملخص التسجيل إن وُجد
+    const summary = document.getElementById('orderSummary');
+    if (summary) {
+        summary.textContent = item.hasChain
+            ? `الاختيار الحالي: ${item.nameAr} — ${metal.ar} — طول ${chainVal} سم`
+            : `الاختيار الحالي: ${item.nameAr} — ${metal.ar}`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', updateCertificate);
+</script>
