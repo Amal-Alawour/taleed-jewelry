@@ -81,19 +81,39 @@
             margin-bottom: 15px;
         }
 
-        .voice-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:150px;padding:10px 8px;border:1px dashed #D4AF37;border-radius:12px;background:rgba(212,175,55,0.08);gap:3px}
-        .voice-preview .voice-icon{font-size:26px;line-height:1}
-        .voice-preview .voice-title{font-size:12px;color:#2c3e35}
-        .voice-preview .voice-for{font-size:12px;color:#a67c52;font-weight:bold}
-        .voice-preview .voice-note{font-size:10px;color:#5f5f5f;line-height:1.5}
+        .voice-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 120px !important;
+            padding: 10px 8px;
+            border: 1px dashed #D4AF37;
+            border-radius: 12px;
+            background: rgba(212,175,55,0.08);
+            gap: 3px;
+        }
+        .voice-preview .voice-icon { font-size: 26px; line-height: 1; }
+        .voice-preview .voice-title { font-size: 12px; color: #2c3e35; }
+        .voice-preview .voice-for { font-size: 12px; color: #a67c52; font-weight: bold; }
+        .voice-preview .voice-note { font-size: 10px; color: #5f5f5f; line-height: 1.5; }
 
-        #certificate .cert-name{font-size:2.6em !important}
-        #certificate .cert-name-en{color:#8a7a55 !important}
-        .voice-preview{width:120px !important}
-        .cert-signature{text-align:center;margin:14px 0 4px}
-        .cert-signature .sig-line{display:block;width:140px;height:1px;background:#D4AF37;margin:0 auto 4px}
-        .cert-signature small{font-size:10px;color:#8a7a55}
-        @media (max-width:600px){.voice-preview{width:100px !important}}
+        #certificate .cert-name { font-size: 2.6em !important; }
+        #certificate .cert-name-en { color: #8a7a55 !important; }
+        .cert-signature { text-align: center; margin: 14px 0 4px; }
+        .cert-signature .sig-line { display: block; width: 140px; height: 1px; background: #D4AF37; margin: 0 auto 4px; }
+        .cert-signature small { font-size: 10px; color: #8a7a55; }
+
+        .sub-opt-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.45);
+        }
+
+        @media (max-width: 600px) {
+            .voice-preview { width: 100px !important; }
+        }
 
         /* تحسين التباين */
         .hero p { color: #4a4a4a; }
@@ -212,7 +232,7 @@
                     <h3 data-ar="تليد العريقة" data-en="Taleedah Heritage">تليد العريقة</h3>
                     <p data-ar="من البن الخولاني ونواة التمر والسدر استلهمنا هذه المجموعة، بتفاصيل أنيقة ولمسات أحجار مختارة، لتكون قطعاً تشبه أصالتك وتزيّنك في كل يوم ومناسبة." data-en="Inspired by Khawlani coffee, the date pit and Sidr, this collection pairs elegant details with stone accents, pieces that reflect your roots and adorn you every day and on every occasion.">من البن الخولاني ونواة التمر والسدر استلهمنا هذه المجموعة، بتفاصيل أنيقة ولمسات أحجار مختارة، لتكون قطعاً تشبه أصالتك وتزيّنك في كل يوم ومناسبة.</p>
                     <div style="margin-bottom: 15px;">
-                        <button onclick="openStoryModal('تليد العريقة', 'Taleedah Heritage', '📍 21.5433° N, 39.1728° E', 'عناصر تراثية معاد صياغتها بخطوط نظيفة وسهلة التنفيذ لتناسب الاستخدام اليومي بأسلوب عصري.', 'Heritage elements reimagined with clean, production-friendly lines suited for modern everyday wear.')"
+                        <button onclick="openStoryModal('تليدة العريقة', 'Taleedah Heritage', '📍 21.5433° N, 39.1728° E', 'عناصر تراثية معاد صياغتها بخطوط نظيفة وسهلة التنفيذ لتناسب الاستخدام اليومي بأسلوب عصري.', 'Heritage elements reimagined with clean, production-friendly lines suited for modern everyday wear.')"
                                 style="background: none; border: 1px solid #d4af37; color: #a67c52; padding: 5px 12px; border-radius: 15px; cursor: pointer; font-family: Tajawal; font-size: 12px; font-weight: bold;"
                                 data-ar="📜 حكاية الأثر | Story Card" data-en="📜 Story Card">📜 حكاية الأثر | Story Card</button>
                     </div>
@@ -231,10 +251,10 @@
                 <div class="product-info">
                     <span class="product-tag" data-ar="أثر جدة — منظر بالعرض" data-en="Jeddah Legacy — Wide View">أثر جدة — منظر بالعرض</span>
                     <h3 data-ar="نواة جدة — بالعرض" data-en="Jeddah Date Pit — Wide View">نواة جدة — بالعرض</h3>
-                    <p data-ar="شكل القطعة كما تظهر بالعرض وهي ممسوكة من الجهتين، لتري تفاصيل الانحناءة وحجمها الحقيقي." data-en="The piece seen in full width, held from both sides, so you can see the curve and its true size.">شكل القطعة كما تظهر بالعرض وهي ممسوكة من الجهتين، لتري تفاصيل الانحناءة وحجمها الحقيقي.</p>
+                    <p data-ar="شكل القطعة كما تظهر بالعرض وهي ممسوكة من الجهتين، مع إمكانية اختيار قطعة واحدة أو قطعتين أو ثلاث قطع على السلسلة." data-en="The piece seen horizontally held from both sides, available with 1, 2, or 3 charms along the chain.">شكل القطعة كما تظهر بالعرض وهي ممسوكة من الجهتين، مع إمكانية اختيار قطعة واحدة أو قطعتين أو ثلاث قطع على السلسلة.</p>
                     <div class="product-actions">
                         <span class="price" data-ar="نموذج تجريبي — قيد التقييم" data-en="Prototype — In Testing">نموذج تجريبي — قيد التقييم</span>
-                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('jed')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
+                        <a href="#customize" class="add-to-cart-btn" onclick="selectProduct('jed-wide')"><i class="fas fa-bookmark"></i> <span data-ar="سجلي اهتمامك" data-en="Register Interest">سجلي اهتمامك</span></a>
                     </div>
                 </div>
             </div>
@@ -286,7 +306,7 @@
         <div class="customize-head">
             <span class="teaser-badge" data-ar="✨ خاص بقطعتكِ" data-en="✨ Made for You">✨ خاص بقطعتكِ</span>
             <h2 data-ar="صممي قطعتكِ واحصلي على شهادة باسمكِ" data-en="Customize Your Piece & Get a Certificate in Your Name">صممي قطعتكِ واحصلي على شهادة باسمكِ</h2>
-            <p data-ar="اختاري القطعة ونوع المعدن وطول السلسلة، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ." data-en="Choose your piece, metal and chain length, and preview the authenticity certificate that will accompany it.">اختاري القطعة ونوع المعدن وطول السلسلة، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ.</p>
+            <p data-ar="اختاري القطعة ونوع المعدن وطول السلسلة وعدد التعليقات، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ." data-en="Choose your piece, metal, chain options and charm count, and preview the authenticity certificate that will accompany it.">اختاري القطعة ونوع المعدن وطول السلسلة وعدد التعليقات، وشاهدي شهادة الأصالة والأثر التي سترافق قطعتكِ.</p>
         </div>
 
         <div class="customize-grid">
@@ -297,6 +317,7 @@
                     <select id="productSelect" onchange="updateCertificate()">
                         <optgroup label="أثر جدة" data-ar-label="أثر جدة" data-en-label="Jeddah Legacy">
                             <option value="jed" data-ar="قلادة نواة جدة — JED-001" data-en="Jeddah Date Pit Pendant — JED-001">قلادة نواة جدة — JED-001</option>
+                            <option value="jed-wide" data-ar="قلادة نواة جدة بالعرض — JED-002" data-en="Jeddah Date Pit Horizontal — JED-002">قلادة نواة جدة بالعرض — JED-002</option>
                         </optgroup>
                         <optgroup label="الجوهر الطبيعي" data-ar-label="الجوهر الطبيعي" data-en-label="Natural Core">
                             <option value="natural" data-ar="قلادة الجوهر الطبيعي — JED-N01" data-en="Natural Core Pendant — JED-N01">قلادة الجوهر الطبيعي — JED-N01</option>
@@ -342,16 +363,19 @@
                 </div>
 
                 <div class="opt-group" id="chainGroup">
-                    <span class="opt-label" data-ar="٣. طول السلسلة" data-en="3. Chain Length">٣. طول السلسلة</span>
+                    <span class="opt-label" data-ar="٣. خيارات السلسلة وعدد القطع" data-en="3. Chain & Charm Options">٣. خيارات السلسلة وعدد القطع</span>
+
+                    <!-- طول السلسلة أو بدون سلسلة -->
                     <div class="length-pills">
                         <label class="pill"><input type="radio" name="chain" value="40" onchange="updateCertificate()"><span>40 <small data-ar="سم" data-en="cm">سم</small></span></label>
                         <label class="pill"><input type="radio" name="chain" value="45" checked onchange="updateCertificate()"><span>45 <small data-ar="سم" data-en="cm">سم</small></span></label>
                         <label class="pill"><input type="radio" name="chain" value="50" onchange="updateCertificate()"><span>50 <small data-ar="سم" data-en="cm">سم</small></span></label>
                         <label class="pill"><input type="radio" name="chain" value="55" onchange="updateCertificate()"><span>55 <small data-ar="سم" data-en="cm">سم</small></span></label>
                         <label class="pill"><input type="radio" name="chain" value="60" onchange="updateCertificate()"><span>60 <small data-ar="سم" data-en="cm">سم</small></span></label>
+                        <label class="pill"><input type="radio" name="chain" value="none" onchange="updateCertificate()"><span data-ar="بدون سلسلة" data-en="Without chain">بدون سلسلة</span></label>
                     </div>
                     <p class="length-hint" id="lengthHint"></p>
-                    <div class="neck-guide" aria-hidden="true">
+                    <div class="neck-guide" id="neckGuideBox" aria-hidden="true">
                         <svg viewBox="0 0 200 150" width="100%" height="130">
                             <path d="M70 10 Q70 40 40 55 L20 70 L20 150 M130 10 Q130 40 160 55 L180 70 L180 150" fill="none" stroke="#c9c2b4" stroke-width="2"/>
                             <path id="g40" d="M75 30 Q100 62 125 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
@@ -360,6 +384,41 @@
                             <path id="g55" d="M72 30 Q100 112 128 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
                             <path id="g60" d="M71 30 Q100 130 129 30" fill="none" stroke="#e3dccd" stroke-width="2"/>
                         </svg>
+                    </div>
+
+                    <!-- نوع السلسلة (3 أنواع) -->
+                    <div class="sub-opt-box" id="chainTypeGroup">
+                        <span class="opt-label" style="font-size: 14px;" data-ar="نوع السلسلة" data-en="Chain Type">نوع السلسلة</span>
+                        <div class="choice-cards" id="chainTypeChoices">
+                            <label class="choice-card">
+                                <input type="radio" name="chainType" value="silver-chain" checked onchange="updateCertificate()">
+                                <span class="swatch swatch-silver"></span>
+                                <span class="choice-title" data-ar="سلسلة فضة" data-en="Silver Chain">سلسلة فضة</span>
+                                <span class="choice-note" data-ar="سلسلة فضية ناعمة وعملية" data-en="Delicate silver chain">سلسلة فضية ناعمة وعملية</span>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="chainType" value="gold-plated-chain" onchange="updateCertificate()">
+                                <span class="swatch swatch-gold"></span>
+                                <span class="choice-title" data-ar="سلسلة مطلية ذهب" data-en="Gold-Plated Chain">سلسلة مطلية ذهب</span>
+                                <span class="choice-note" data-ar="سلسلة مطلية ذهبي بلمعة دافئة" data-en="Warm gold-plated chain">سلسلة مطلية ذهبي بلمعة دافئة</span>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="chainType" value="pearl-chain" onchange="updateCertificate()">
+                                <span class="swatch" style="background: radial-gradient(circle at 35% 30%, #ffffff, #f3ede2 65%, #dfd5c5 100%); border: 1px solid #d8cfc0;"></span>
+                                <span class="choice-title" data-ar="سلسلة لؤلؤ" data-en="Pearl Chain">سلسلة لؤلؤ</span>
+                                <span class="choice-note" data-ar="سلسلة لؤلؤ تمنح القطعة حضوراً أنثوياً" data-en="Pearl strand for a classic feminine look">سلسلة لؤلؤ تمنح القطعة حضوراً أنثوياً</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- عدد التعليقات الأفقية (1 أو 2 أو 3) -->
+                    <div class="sub-opt-box" id="charmCountGroup">
+                        <span class="opt-label" style="font-size: 14px;" data-ar="عدد التعليقات بالعرض على السلسلة" data-en="Number of Horizontal Charms">عدد التعليقات بالعرض على السلسلة</span>
+                        <div class="length-pills" id="charmCountChoices">
+                            <label class="pill"><input type="radio" name="charmCount" value="1" checked onchange="updateCertificate()"><span>1 <small data-ar="قطعة" data-en="piece">قطعة</small></span></label>
+                            <label class="pill"><input type="radio" name="charmCount" value="2" onchange="updateCertificate()"><span>2 <small data-ar="قطعتان" data-en="pieces">قطعتان</small></span></label>
+                            <label class="pill"><input type="radio" name="charmCount" value="3" onchange="updateCertificate()"><span>3 <small data-ar="قطع" data-en="pieces">قطع</small></span></label>
+                        </div>
                     </div>
                 </div>
 
@@ -389,7 +448,9 @@
                         <table class="cert-table">
                             <tr><th>القطعة<small>Piece</small></th><td id="cPiece"></td></tr>
                             <tr><th>المعدن<small>Metal</small></th><td id="cMetal"></td></tr>
-                            <tr id="cChainRow"><th>طول السلسلة<small>Chain</small></th><td id="cChain"></td></tr>
+                            <tr id="cChainTypeRow"><th>نوع السلسلة<small>Chain Type</small></th><td id="cChainType"></td></tr>
+                            <tr id="cChainRow"><th>طول السلسلة<small>Chain Length</small></th><td id="cChain"></td></tr>
+                            <tr id="cCharmCountRow"><th>عدد القطع<small>Charms</small></th><td id="cCharmCount"></td></tr>
                             <tr><th>الأحجار<small>Stones</small></th><td id="cStones"></td></tr>
                             <tr><th>الإلهام<small>Inspiration</small></th><td id="cInspo"></td></tr>
                         </table>
@@ -445,6 +506,124 @@
     </div>
 
     <script>
+        const CATALOG = {
+            jed: {
+                nameAr: 'قلادة نواة جدة — JED-001',
+                nameEn: 'Jeddah Date Pit Pendant — JED-001',
+                stonesAr: 'أحجار مختارة حسب الإصدار',
+                stonesEn: 'Selected stones per edition',
+                inspoAr: 'نواة التمر والرواشين الحجازية',
+                inspoEn: 'Date pit & Hijazi Rawasheen',
+                imgSilver: 'images/jeddah-date-pit-silver.jpg',
+                imgGold: 'images/jeddah-date-pit.jpg',
+                hasChain: true
+            },
+            'jed-wide': {
+                nameAr: 'قلادة نواة جدة بالعرض — JED-002',
+                nameEn: 'Jeddah Date Pit Horizontal — JED-002',
+                stonesAr: 'عين النمر وفصوص مختارة',
+                stonesEn: "Tiger's eye & selected stones",
+                inspoAr: 'نواة التمر والرواشين الحجازية',
+                inspoEn: 'Date pit & Hijazi Rawasheen',
+                imgSilver: 'images/نواة جدة بالعرض.jpeg',
+                imgGold: 'images/نواة جدة بالعرض.jpeg',
+                hasChain: true
+            },
+            natural: {
+                nameAr: 'قلادة الجوهر الطبيعي — JED-N01',
+                nameEn: 'Natural Core Pendant — JED-N01',
+                stonesAr: 'أحجار مختارة بإطار مخفف',
+                stonesEn: 'Selected stones in light frame',
+                inspoAr: 'الرواشين والطبيعة',
+                inspoEn: 'Rawasheen & nature',
+                imgSilver: 'images/natural-core-silver.jpg',
+                imgGold: 'images/الجوهر الطبيعي.jpeg',
+                hasChain: true
+            },
+            rawashin: {
+                nameAr: 'قلادة الرواشين المتحركة — JED-R01',
+                nameEn: 'Rawashin Interactive Pendant — JED-R01',
+                stonesAr: 'لمسات أحجار مختارة',
+                stonesEn: 'Selected stone accents',
+                inspoAr: 'الرواشين الحجازية',
+                inspoEn: 'Hijazi Rawasheen',
+                imgSilver: 'images/natural-core-silver.jpg',
+                imgGold: 'images/natural-core.jpg',
+                hasChain: true
+            },
+            khawlani: {
+                nameAr: 'قلادة البن الخولاني — JED-K01',
+                nameEn: 'Khawlani Coffee Pendant — JED-K01',
+                stonesAr: 'أحجار مختارة',
+                stonesEn: 'Selected stones',
+                inspoAr: 'البن الخولاني ونواة التمر والسدر',
+                inspoEn: 'Khawlani coffee, date pit & Sidr',
+                imgSilver: 'images/taleedah-heritage-silver.jpg',
+                imgGold: 'images/تليد العريقة.jpeg',
+                hasChain: true
+            },
+            dateseed: {
+                nameAr: 'قلادة نواة التمر — JED-D01',
+                nameEn: 'Date Seed Pendant — JED-D01',
+                stonesAr: 'أحجار مختارة',
+                stonesEn: 'Selected stones',
+                inspoAr: 'نواة التمر',
+                inspoEn: 'Date seed',
+                imgSilver: 'images/taleedah-heritage-silver.jpg',
+                imgGold: 'images/taleedah-heritage.jpg',
+                hasChain: true
+            },
+            sidr: {
+                nameAr: 'قلادة السدر — JED-S01',
+                nameEn: 'Sidr Pendant — JED-S01',
+                stonesAr: 'أحجار مختارة',
+                stonesEn: 'Selected stones',
+                inspoAr: 'شجرة السدر',
+                inspoEn: 'Sidr tree',
+                imgSilver: 'images/taleedah-heritage-silver.jpg',
+                imgGold: 'images/taleedah-heritage.jpg',
+                hasChain: true
+            },
+            watch: {
+                nameAr: 'تعليقات ساعات أبل — TLD-W01',
+                nameEn: 'Apple Watch Charms — TLD-W01',
+                stonesAr: 'أحجار مختارة وفصوص دقيقة',
+                stonesEn: 'Selected stones & fine accents',
+                inspoAr: 'الرواشين والبذور',
+                inspoEn: 'Rawasheen & seeds',
+                imgSilver: 'images/ساعات.jpeg',
+                imgGold: 'images/ساعات.jpeg',
+                hasChain: false
+            }
+        };
+
+        const METALS = {
+            silver: { ar: 'فضة عيار 925', en: '925 Sterling Silver' },
+            'silver-gold': { ar: 'فضة 925 بتشطيب ذهبي', en: '925 Silver, Gold Finish' },
+            plated: { ar: 'تشطيب ذهبي', en: 'Gold Finish' }
+        };
+
+        const CHAIN_TYPES = {
+            'silver-chain': { ar: 'سلسلة فضة', en: 'Silver Chain' },
+            'gold-plated-chain': { ar: 'سلسلة مطلية ذهب', en: 'Gold-Plated Chain' },
+            'pearl-chain': { ar: 'سلسلة لؤلؤ', en: 'Pearl Chain' }
+        };
+
+        const CHARM_COUNTS = {
+            '1': { ar: 'قطعة واحدة', en: '1 Piece' },
+            '2': { ar: 'قطعتان', en: '2 Pieces' },
+            '3': { ar: '3 قطع', en: '3 Pieces' }
+        };
+
+        const LENGTH_HINTS = {
+            '40': { ar: 'قصير جداً (Choker) — يقع أعلى الترقوة', en: 'Choker length — rests just above the collarbone' },
+            '45': { ar: 'كلاسيكي — يقع عند قاعدة العنق / الترقوة', en: 'Classic length — rests at the collarbone' },
+            '50': { ar: 'متوسط — ينسدل أسفل الترقوة قليلاً', en: 'Medium length — sits slightly below the collarbone' },
+            '55': { ar: 'طويل نسبياً — مناسب فوق الملابس العلوية', en: 'Longer length — drapes cleanly over necklines' },
+            '60': { ar: 'طويل — ينسدل بوضوح على الصدر', en: 'Long length — falls gracefully on the chest' },
+            'none': { ar: 'طلب التعليقة/القطع فقط بدون سلسلة', en: 'Charms/pendant only without a chain' }
+        };
+
         function openStoryModal(titleAr, titleEn, coords, textAr, textEn) {
             const lang = document.getElementById('langSelect')?.value || 'ar';
             document.getElementById('modalTitle').textContent = lang === 'en' ? titleEn : titleAr;
@@ -453,9 +632,209 @@
             document.getElementById('storyModal').style.display = 'flex';
         }
 
-        function closeStoryModal(event) {
+        function closeStoryModal() {
             document.getElementById('storyModal').style.display = 'none';
         }
-    </script>
-</body>
-</html>
+
+        function selectProduct(prodKey) {
+            const select = document.getElementById('productSelect');
+            if (select && CATALOG[prodKey]) {
+                select.value = prodKey;
+                updateCertificate();
+            }
+        }
+
+        function updateNeckGuide(selectedLength, lang) {
+            const guideBox = document.getElementById('neckGuideBox');
+            const lengths = ['40', '45', '50', '55', '60'];
+
+            if (guideBox) {
+                guideBox.style.opacity = (selectedLength === 'none') ? '0.35' : '1';
+            }
+
+            lengths.forEach(len => {
+                const path = document.getElementById('g' + len);
+                if (!path) return;
+                if (len === selectedLength) {
+                    path.setAttribute('stroke', '#D4AF37');
+                    path.setAttribute('stroke-width', '3.5');
+                } else {
+                    path.setAttribute('stroke', '#e3dccd');
+                    path.setAttribute('stroke-width', '2');
+                }
+            });
+
+            const hintEl = document.getElementById('lengthHint');
+            if (hintEl && LENGTH_HINTS[selectedLength]) {
+                hintEl.textContent = lang === 'en' ? LENGTH_HINTS[selectedLength].en : LENGTH_HINTS[selectedLength].ar;
+            }
+        }
+
+        function updateCertificate() {
+            const lang = document.getElementById('langSelect')?.value || 'ar';
+            const select = document.getElementById('productSelect');
+            const prodKey = (select && CATALOG[select.value]) ? select.value : 'jed';
+            const item = CATALOG[prodKey];
+
+            const metalInput = document.querySelector('input[name="metal"]:checked');
+            const metalKey = (metalInput && METALS[metalInput.value]) ? metalInput.value : 'silver';
+            const metal = METALS[metalKey];
+
+            const chainInput = document.querySelector('input[name="chain"]:checked');
+            const chainVal = chainInput ? chainInput.value : '45';
+            const isWithoutChain = (chainVal === 'none');
+
+            const chainTypeInput = document.querySelector('input[name="chainType"]:checked');
+            const chainTypeKey = (chainTypeInput && CHAIN_TYPES[chainTypeInput.value]) ? chainTypeInput.value : 'silver-chain';
+            const chainType = CHAIN_TYPES[chainTypeKey];
+
+            const charmCountInput = document.querySelector('input[name="charmCount"]:checked');
+            const charmCountKey = (charmCountInput && CHARM_COUNTS[charmCountInput.value]) ? charmCountInput.value : '1';
+            const charmCount = CHARM_COUNTS[charmCountKey];
+
+            // إظهار أو إخفاء مجموعات السلسلة حسب نوع القطعة
+            const chainGroup = document.getElementById('chainGroup');
+            const chainTypeGroup = document.getElementById('chainTypeGroup');
+            if (chainGroup) chainGroup.style.display = item.hasChain ? '' : 'none';
+            if (chainTypeGroup) chainTypeGroup.style.display = (item.hasChain && !isWithoutChain) ? '' : 'none';
+
+            // تحديث صورة المعاينة
+            const previewImg = document.getElementById('piecePreviewImg');
+            if (previewImg) {
+                previewImg.src = (metalKey === 'silver') ? item.imgSilver : item.imgGold;
+            }
+
+            // الأسماء والهدية
+            const nameAr = (document.getElementById('certNameAr')?.value || '').trim();
+            const nameEn = (document.getElementById('certNameEn')?.value || '').trim();
+            const isGift = !!document.getElementById('isGift')?.checked;
+            const giftFrom = (document.getElementById('giftFrom')?.value || '').trim();
+
+            const giftInput = document.getElementById('giftFrom');
+            if (giftInput) giftInput.style.display = isGift ? 'block' : 'none';
+
+            const cName = document.getElementById('cName');
+            const cNameEn = document.getElementById('cNameEn');
+            const cGift = document.getElementById('cGift');
+            const cVoiceFor = document.getElementById('cVoiceFor');
+
+            if (cName) cName.textContent = nameAr || 'اسم العميلة';
+            if (cNameEn) cNameEn.textContent = nameEn || 'Customer Name';
+
+            if (cGift) {
+                if (isGift) {
+                    cGift.textContent = giftFrom ? `هدية مقدمة من: ${giftFrom}` : 'هدية خاصة';
+                } else {
+                    cGift.textContent = '';
+                }
+            }
+
+            if (cVoiceFor) {
+                cVoiceFor.textContent = nameAr ? `رسالة خاصة باسم ${nameAr}` : 'رسالة خاصة باسمكِ';
+            }
+
+            // تعبئة جدول الشهادة
+            const cPiece = document.getElementById('cPiece');
+            const cMetal = document.getElementById('cMetal');
+            const cChainTypeRow = document.getElementById('cChainTypeRow');
+            const cChainType = document.getElementById('cChainType');
+            const cChainRow = document.getElementById('cChainRow');
+            const cChain = document.getElementById('cChain');
+            const cCharmCountRow = document.getElementById('cCharmCountRow');
+            const cCharmCount = document.getElementById('cCharmCount');
+            const cStones = document.getElementById('cStones');
+            const cInspo = document.getElementById('cInspo');
+
+            if (cPiece) cPiece.textContent = `${item.nameAr} · ${item.nameEn}`;
+            if (cMetal) cMetal.textContent = `${metal.ar} · ${metal.en}`;
+
+            if (cChainTypeRow && cChainType) {
+                if (item.hasChain && !isWithoutChain) {
+                    cChainTypeRow.style.display = '';
+                    cChainType.textContent = `${chainType.ar} · ${chainType.en}`;
+                } else {
+                    cChainTypeRow.style.display = 'none';
+                }
+            }
+
+            if (cChainRow && cChain) {
+                if (item.hasChain) {
+                    cChainRow.style.display = '';
+                    cChain.textContent = isWithoutChain ? 'بدون سلسلة · Without chain' : `${chainVal} سم · ${chainVal} cm`;
+                } else {
+                    cChainRow.style.display = 'none';
+                }
+            }
+
+            if (cCharmCountRow && cCharmCount) {
+                if (item.hasChain) {
+                    cCharmCountRow.style.display = '';
+                    cCharmCount.textContent = `${charmCount.ar} · ${charmCount.en}`;
+                } else {
+                    cCharmCountRow.style.display = 'none';
+                }
+            }
+
+            if (cStones) cStones.textContent = `${item.stonesAr} · ${item.stonesEn}`;
+            if (cInspo) cInspo.textContent = `${item.inspoAr} · ${item.inspoEn}`;
+
+            // الرقم التسلسلي والتاريخ
+            const cSerial = document.getElementById('cSerial');
+            const cDate = document.getElementById('cDate');
+            if (cSerial) {
+                cSerial.textContent = `TLD-${prodKey.toUpperCase()}-2026`;
+            }
+            if (cDate && !cDate.textContent) {
+                cDate.textContent = new Date().toLocaleDateString('ar-SA');
+            }
+
+            updateNeckGuide(chainVal, lang);
+
+            // ملخص التسجيل
+            const summary = document.getElementById('orderSummary');
+            if (summary) {
+                if (!item.hasChain) {
+                    summary.textContent = `الاختيار الحالي: ${item.nameAr} — ${metal.ar}`;
+                } else if (isWithoutChain) {
+                    summary.textContent = `الاختيار الحالي: ${item.nameAr} — ${metal.ar} — بدون سلسلة (${charmCount.ar})`;
+                } else {
+                    summary.textContent = `الاختيار الحالي: ${item.nameAr} — ${metal.ar} — ${chainType.ar} (${chainVal} سم) — ${charmCount.ar}`;
+                }
+            }
+        }
+
+        function changeLanguage(lang) {
+            const htmlRoot = document.getElementById('htmlRoot');
+            if (htmlRoot) {
+                htmlRoot.lang = lang;
+                htmlRoot.dir = (lang === 'en') ? 'ltr' : 'rtl';
+            }
+
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                const val = el.getAttribute('data-' + lang);
+                if (!val) return;
+                if (val.includes('<strong>')) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
+            });
+
+            document.querySelectorAll('[data-ar-placeholder]').forEach(el => {
+                const ph = el.getAttribute('data-' + lang + '-placeholder');
+                if (ph) el.placeholder = ph;
+            });
+
+            document.querySelectorAll('optgroup[data-ar-label]').forEach(group => {
+                const lbl = group.getAttribute('data-' + lang + '-label');
+                if (lbl) group.label = lbl;
+            });
+
+            updateCertificate();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const lang = document.getElementById('langSelect')?.value || 'ar';
+            const name = document.getElementById('nameInput')?.value || '';
+            alert(lang
